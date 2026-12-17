@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Espaço Luxo &amp; Charme | Agendamento</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="theme-color" content="#14100c">
+  <meta name="description" content="Agende cabelo, unha e tatuagem e conheça a loja do espaço.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <style>
+    :root{
+      --fundo:#14100c; --fundo-2:#1d1712; --cartao:#fffaf2; --creme:#f7ead2;
+      --dourado:#c9a227; --dourado-claro:#e8c766; --texto:#2b2118; --suave:#8a755c;
+      --verde:#1faa55; --borda:#eadfc8; --erro:#b3261e;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Montserrat,Arial,Helvetica,sans-serif;color:var(--texto);
+      background:radial-gradient(circle at 15% 0%,rgba(201,162,39,.28),transparent 34%),
+                 radial-gradient(circle at 90% 12%,rgba(122,72,32,.35),transparent 36%),
+                 linear-gradient(180deg,var(--fundo),var(--fundo-2) 55%,#0f0c09);
+      min-height:100vh}
+    .fonte-titulo{font-family:Georgia,'Times New Roman',serif}
+    .container{width:min(1060px,100%);margin:0 auto;padding:0 18px}
+    header{padding:18px 0 8px;color:var(--creme)}
+    .topo{display:flex;align-items:center;gap:12px}
+    .monograma{width:52px;height:52px;flex:0 0 52px;border:1px solid rgba(232,199,102,.65);
+      border-radius:16px;display:grid;place-items:center;font-family:Georgia,serif;font-size:28px;
+      color:var(--dourado-claro);background:rgba(255,250,242,.06)}
+    .topo strong{display:block;letter-spacing:.04em}
+    .topo span{display:block;font-size:12px;color:#cdbb96;margin-top:2px}
+    main{padding:14px 0 34px}
+    .view{display:none}
+    .view.ativa{display:block;animation:entrar .28s ease both}
+    @keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.view.ativa{animation:none}html{scroll-behavior:auto}}
+    .hero{color:var(--creme);text-align:center;padding:26px 8px 22px}
+    .selo{display:inline-block;border:1px solid rgba(232,199,102,.55);color:var(--dourado-claro);
+      border-radius:999px;padding:6px 12px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    h1{font-size:clamp(38px,10vw,68px);line-height:1.02;margin:16px 0 8px;font-weight:600}
+    .slogan{font-size:clamp(17px,4.6vw,23px);color:#e7d6ae;margin:0 auto;max-width:640px;line-height:1.45}
+    .infos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 4px;max-width:760px}
+    .info{border:1px solid rgba(247,234,210,.22);background:rgba(255,250,242,.07);color:#f2e4c6;
+      border-radius:999px;padding:8px 12px;font-size:13px}
+    .areas{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+    @media(min-width:720px){.areas{grid-template-columns:1fr 1fr}}
+    .area{appearance:none;border:0;cursor:pointer;text-align:left;border-radius:28px;padding:26px;
+      min-height:210px;color:var(--texto);background:linear-gradient(150deg,#fffdf7,var(--cartao) 55%,#f3e2ba);
+      box-shadow:0 22px 45px rgba(0,0,0,.32);position:relative;overflow:hidden}
+    .area::after{content:"";position:absolute;right:-44px;bottom:-58px;width:170px;height:170px;border-radius:50%;
+      border:26px solid rgba(201,162,39,.16)}
+    .area .icone{font-size:38px;line-height:1}
+    .area h2{font-family:Georgia,serif;font-size:36px;margin:14px 0 6px}
+    .area p{margin:0;color:#6d5942;line-height:1.5;max-width:92%}
+    .area .acao{display:inline-block;margin-top:18px;font-weight:800;color:#8a6508}
+    .como{color:#d9c69c;text-align:center;margin:24px auto 0;max-width:680px;line-height:1.6;font-size:14px}
+    .painel{background:var(--cartao);border-radius:28px;padding:22px;box-shadow:0 22px 45px rgba(0,0,0,.32)}
+    @media(min-width:720px){.painel{padding:34px}}
+    .voltar{appearance:none;border:1px solid var(--borda);background:#fff;border-radius:999px;
+      padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;color:var(--texto)}
+    .titulo-secao{font-family:Georgia,serif;font-size:clamp(32px,8vw,48px);margin:16px 0 6px;line-height:1.05}
+    .subtitulo{color:var(--suave);line-height:1.55;margin:0 0 20px}
+    .abas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#f1e5cb;padding:6px;border-radius:18px}
+    .aba{appearance:none;border:0;background:transparent;border-radius:13px;padding:12px 6px;font:inherit;
+      font-weight:800;cursor:pointer;color:#715c40}
+    .aba.ativa{background:var(--fundo);color:var(--dourado-claro);box-shadow:0 8px 18px rgba(20,16,12,.22)}
+    .grade{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+    @media(min-width:680px){.grade{grid-template-columns:1fr 1fr}}
+    @media(min-width:980px){.grade.loja{grid-template-columns:repeat(3,1fr)}}
+    .cartao{border:1px solid var(--borda);background:#fff;border-radius:22px;padding:19px;text-align:left;width:100%}
+    button.cartao{cursor:pointer;font:inherit;color:inherit}
+    button.cartao:active{transform:scale(.99)}
+    .cartao .tag{display:inline-block;background:#f6ead0;color:#8a6508;border-radius:999px;
+      padding:4px 9px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .cartao h3{margin:12px 0 6px;font-size:20px;line-height:1.25}
+    .cartao p{margin:0;color:var(--suave);line-height:1.5;font-size:14px}
+    .linha-preco{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+    .preco{font-size:21px;font-weight:900;color:#8a6508;white-space:nowrap}
+    .duracao{font-size:13px;color:var(--suave);white-space:nowrap}
+    .agendar{display:block;margin-top:14px;font-weight:800;color:var(--verde)}
+    .produto-foto{height:118px;border-radius:16px;display:grid;place-items:center;font-size:46px;
+      background:linear-gradient(145deg,#211910,#4a3421);color:var(--dourado-claro);margin-bottom:14px}
+    .botao{appearance:none;border:0;border-radius:16px;padding:15px 18px;font:inherit;font-weight:900;
+      cursor:pointer;width:100%;background:var(--verde);color:#fff}
+    .botao:disabled{background:#cbbfa8;color:#6d5942;cursor:not-allowed}
+    .botao-secundario{background:var(--fundo);color:var(--dourado-claro)}
+    form{display:grid;gap:15px}
+    @media(min-width:720px){.duas-colunas{display:grid;grid-template-columns:1fr 1fr;gap:15px}}
+    label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}
+    input,select,textarea{width:100%;font-size:16px;font-family:inherit;color:var(--texto);
+      border:1px solid #dcc9a4;border-radius:14px;background:#fff;padding:14px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--dourado);box-shadow:0 0 0 3px rgba(201,162,39,.22)}
+    .oculto{display:none!important}
+    .resumo{border:1px dashed #c9a86a;background:#fff7e3;border-radius:16px;padding:15px;line-height:1.55}
+    .aviso{border-radius:16px;padding:15px;line-height:1.55;background:#fff1f0;color:var(--erro);
+      border:1px solid #f0c4c0;white-space:pre-wrap;word-break:break-word}
+    .nota{border-radius:16px;padding:14px;background:#f6ead0;color:#6d5326;line-height:1.5}
+    footer{color:#b7a27c;text-align:center;padding:8px 18px 34px;font-size:13px;line-height:1.6}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topo">
+      <div class="monograma" aria-hidden="true">E</div>
+      <div>
+        <strong data-espaco-nome>Espaço Luxo &amp; Charme</strong>
+        <span>Agendamento online · nome provisório</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PRIMEIRA PÁGINA: dados do espaço + Serviços / Loja -->
+    <section id="view-inicio" class="view ativa" aria-labelledby="titulo-inicio">
+      <div class="hero">
+        <span class="selo">Cabelo · Unha · Tatuagem</span>
+        <h1 id="titulo-inicio" class="fonte-titulo" data-espaco-nome>Espaço Luxo &amp; Charme</h1>
+        <p class="slogan" data-espaco-slogan>Onde o luxo encontra sua essência. Cabelo, unha e tatuagem em um só lugar: agende seu horário ou conheça os produtos da nossa loja.</p>
+        <div class="infos" aria-label="Informações do espaço (exemplos)">
+          <span class="info">📍 <span data-espaco-endereco>Rua Exemplo, 123 — Centro (exemplo)</span></span>
+          <span class="info">🕘 <span data-espaco-horario>Ter a Sáb · 9h às 19h (exemplo)</span></span>
+          <span class="info">📷 <span data-espaco-instagram>@novo.espaco (exemplo)</span></span>
+        </div>
+      </div>
+
+      <div class="areas">
+        <button type="button" class="area" data-ir="servicos">
+          <span class="icone" aria-hidden="true">✂️</span>
+          <h2>Serviços</h2>
+          <p>Cabelo, unha e tatuagem com valores, duração e agendamento online. Para cabelo e unha, você escolhe a profissional.</p>
+          <span class="acao">Ver serviços e agendar →</span>
+        </button>
+        <button type="button" class="area" data-ir="loja">
+          <span class="icone" aria-hidden="true">🛍️</span>
+          <h2>Loja</h2>
+          <p>Produtos para cuidar do cabelo, das unhas e da sua tatuagem em casa. Veja a vitrine e peça pelo WhatsApp.</p>
+          <span class="acao">Conhecer a loja →</span>
+        </button>
+      </div>
+
+      <p class="como">Como funciona: escolha a categoria, selecione o serviço e a profissional (quando houver), informe data e horário e confirme pelo WhatsApp.</p>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="view-servicos" class="view" aria-labelledby="titulo-servicos">
+      <div class="painel">
+        <button type="button" class="voltar" data-ir="inicio">← Voltar</button>
+        <h2 id="titulo-servicos" class="titulo-secao">Nossos serviços</h2>
+        <p class="subtitulo">Valores e duração de exemplo, para trocar pelos dados reais do cliente. Toque em um serviço para agendar.</p>
+        <div class="abas" role="tablist" aria-label="Categorias de serviço">
+          <button type="button" class="aba ativa" data-categoria-aba="cabelo" role="tab" aria-selected="true">💇 Cabelo</button>
+          <button type="button" class="aba" data-categoria-aba="unha" role="tab" aria-selected="false">💅 Unha</button>
+          <button type="button" class="aba" data-categoria-aba="tatuagem" role="tab" aria-selected="false">🖋️ Tatuagem</button>
+        </div>
+        <div id="lista-servicos" class="grade"></div>
+      </div>
+    </section>
+
+    <!-- LOJA -->
+    <section id="view-loja" class="view" aria-labelledby="titulo-loja">
+      <div class="painel">
+        <button type="button" class="voltar" data-ir="inicio">← Voltar</button>
+        <h2 id="titulo-loja" class="titulo-secao">Loja do espaço</h2>
+        <p class="subtitulo">Vitrine com produtos de exemplo. O pedido será feito pelo WhatsApp assim que o número do cliente for configurado.</p>
+        <div id="lista-produtos" class="grade loja"></div>
+      </div>
+    </section>
+
+    <!-- AGENDAMENTO -->
+    <section id="view-agendar" class="view" aria-labelledby="titulo-agendar">
+      <div class="painel">
+        <button type="button" class="voltar" data-ir="servicos">← Voltar aos serviços</button>
+        <h2 id="titulo-agendar" class="titulo-secao">Agendar horário</h2>
+        <p class="subtitulo">Preencha seus dados e confirme pelo WhatsApp do espaço.</p>
+
+        <form id="form-agendamento">
+          <div class="duas-colunas">
+            <div>
+              <label for="nome">Seu nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Nome completo">
+            </div>
+            <div>
+              <label for="telefone">Seu WhatsApp</label>
+              <input id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel"
+                     maxlength="15" required placeholder="(12) 99999-9999">
+            </div>
+          </div>
+
+          <div class="duas-colunas">
+            <div>
+              <label for="categoria">Categoria</label>
+              <select id="categoria" required>
+                <option value="cabelo">Cabelo</option>
+                <option value="unha">Unha</option>
+                <option value="tatuagem">Tatuagem</option>
+              </select>
+            </div>
+            <div>
+              <label for="servico">Serviço</label>
+              <select id="servico" required></select>
+            </div>
+          </div>
+
+          <div id="campo-profissional">
+            <label for="profissional">Profissional</label>
+            <select id="profissional"></select>
+          </div>
+          <div id="nota-tatuagem" class="nota oculto">
+            Para tatuagem, o atendimento começa com uma avaliação com o tatuador para definir desenho, tamanho e valor final.
+          </div>
+
+          <div class="duas-colunas">
+            <div>
+              <label for="data">Data</label>
+              <input id="data" type="date" required>
+            </div>
+            <div>
+              <label for="horario">Horário</label>
+              <select id="horario" required>
+                <option value="">Escolha o horário</option>
+                <option>09:00</option><option>10:00</option><option>11:00</option>
+                <option>13:00</option><option>14:00</option><option>15:00</option>
+                <option>16:00</option><option>17:00</option><option>18:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="pagamento">Forma de pagamento</label>
+            <select id="pagamento" required>
+              <option>Pix</option>
+              <option>Cartão de crédito</option>
+              <option>Cartão de débito</option>
+              <option>Dinheiro</option>
+            </select>
+          </div>
+
+          <div id="resumo" class="resumo" aria-live="polite"></div>
+          <div id="aviso" class="aviso oculto" role="alert"></div>
+          <button id="botao-enviar" type="submit" class="botao">Enviar agendamento pelo WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-espaco-nome>Espaço Luxo &amp; Charme</span><br>
+    Página de agendamento em personalização · dados de exemplo
+  </footer>
+
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

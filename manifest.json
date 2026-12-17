@@ -1,0 +1,13 @@
+{
+  "name": "Espaço Luxo & Charme | Agendamento",
+  "short_name": "Luxo & Charme",
+  "description": "Agendamento de cabelo, unha e tatuagem e loja do espaço",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#14100c",
+  "theme_color": "#14100c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
